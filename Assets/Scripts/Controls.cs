@@ -26,12 +26,12 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     ""maps"": [
         {
             ""name"": ""Game"",
-            ""id"": ""d9ed70e5-1bfd-4226-860d-b7c06d8feda2"",
+            ""id"": ""e79ba878-5c74-442f-929b-4aada95669c8"",
             ""actions"": [
                 {
                     ""name"": ""Select"",
                     ""type"": ""Button"",
-                    ""id"": ""40e26b0d-bbf8-4d99-a8c8-c3755df9913e"",
+                    ""id"": ""e858a34a-4cfd-4516-b61b-6ca465e36701"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -40,7 +40,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
-                    ""id"": ""54922b28-aeb9-4247-ab45-96dc23ec8b20"",
+                    ""id"": ""9ee15b47-2c11-46bd-8771-1c83f2c12d1a"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -49,7 +49,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Confirm"",
                     ""type"": ""Button"",
-                    ""id"": ""1faa0544-cbed-45b6-b00f-2a4866db3df7"",
+                    ""id"": ""909be6d7-7a76-40b3-8810-d0e60be35f2f"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -59,7 +59,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""d5dc21c0-7f03-42d3-8bbc-4a2e8bff5d40"",
+                    ""id"": ""8ac419ee-550e-4d12-8670-5d42fbcf287d"",
                     ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -70,7 +70,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""2ff22da1-a734-4a08-96f5-6535f8bdb565"",
+                    ""id"": ""db5399da-fd43-4b11-ab28-0e9c1ba4d0aa"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -81,7 +81,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""03aa4151-3a9f-4da2-b5a5-32e99b7e079a"",
+                    ""id"": ""eb92def9-5cdc-4e04-b9bf-d4079e341d9e"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",

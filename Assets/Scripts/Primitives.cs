@@ -13,4 +13,10 @@ namespace Netologia.Tactics
         Checker,
         King,
     }
+
+    public enum GameEvent
+    {
+        None,
+        NewTurn,
+    }
 }

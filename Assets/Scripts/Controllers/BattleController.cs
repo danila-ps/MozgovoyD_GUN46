@@ -9,8 +9,8 @@ namespace Netologia.Tactics
         [Inject] private PlayerController _playerController;
         [Inject] private IHUDHandler _hud;
         [Inject] private Controls _controls;
+        [Inject] private ISharedData _data;
 
-        private Team _currentTeam = Team.Player1;
         private IGameplayCommand _currentCommand;
         private bool _busy;
 
@@ -23,7 +23,7 @@ namespace Netologia.Tactics
                 unit.PointerClickEvent += HandleUnitClicked;
 
             _controls.Game.Enable();
-            _hud.SetTurn(_currentTeam);
+            _hud.SetTurn(_data.CurrentTeam);
             ResetSelection();
         }
 
@@ -43,6 +43,14 @@ namespace Netologia.Tactics
             if (_busy)
                 return;
 
+            // События из чит-кодов редактора
+            if (_data.Event == GameEvent.NewTurn)
+            {
+                _data.Event = GameEvent.None;
+                SwitchTurn();
+                return;
+            }
+
             if (_controls.Game.Cancel.WasPressedThisFrame())
                 HandleCancel();
 
@@ -55,6 +63,7 @@ namespace Netologia.Tactics
             if (_busy || cell == null)
                 return;
 
+            _data.Target = cell;
             _currentCommand.Interact(cell);
         }
 
@@ -85,8 +94,13 @@ namespace Netologia.Tactics
             TryPromote(unit);
 
             _busy = false;
-            _currentTeam = _currentTeam == Team.Player1 ? Team.Player2 : Team.Player1;
-            _hud.SetTurn(_currentTeam);
+            SwitchTurn();
+        }
+
+        private void SwitchTurn()
+        {
+            _data.CurrentTeam = _data.CurrentTeam == Team.Player1 ? Team.Player2 : Team.Player1;
+            _hud.SetTurn(_data.CurrentTeam);
             ResetSelection();
         }
 
@@ -132,7 +146,7 @@ namespace Netologia.Tactics
         {
             _battlefield.ClearSelection();
             _battlefield.ClearTargets();
-            _currentCommand = new SelectUnitCommand(_battlefield, this, _currentTeam);
+            _currentCommand = new SelectUnitCommand(_battlefield, this, _data.CurrentTeam);
         }
     }
 }

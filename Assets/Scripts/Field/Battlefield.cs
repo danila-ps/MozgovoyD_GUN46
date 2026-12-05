@@ -15,7 +15,17 @@ namespace Netologia.Tactics
         private Cell[,] _grid;
 
         public IReadOnlyList<Cell> Cells => _cells;
-        public IReadOnlyList<Unit> Units => _units;
+
+        public IReadOnlyList<Unit> Units
+        {
+            get
+            {
+                // Убираем уничтоженные читами или взятием шашки, чтобы не держать битые ссылки
+                _units.RemoveAll(unit => unit == null);
+                return _units;
+            }
+        }
+
         public CellPaletteSettings Palette => _palette;
 
         private void Awake()

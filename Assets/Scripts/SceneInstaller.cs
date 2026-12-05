@@ -14,6 +14,7 @@ namespace Netologia.Tactics
             Container.Bind<PlayerController>().FromComponentInHierarchy().AsSingle();
             Container.Bind<BattleController>().FromComponentInHierarchy().AsSingle();
             Container.Bind<IHUDHandler>().To<HUD>().FromComponentInHierarchy().AsSingle();
+            Container.Bind<ISharedData>().To<SharedData>().AsSingle();
         }
     }
 }

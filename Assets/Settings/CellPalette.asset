@@ -9,10 +9,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13dda961fadc4b229c54137e25f60a6a, type: 3}
+  m_Script: {fileID: 11500000, guid: bc5acb00e7294f96bff201b0472a9328, type: 3}
   m_Name: CellPalette
   m_EditorClassIdentifier:
-  _selected: {fileID: 2100000, guid: 4a0959bbdee34368945ff7e93dfd4cab, type: 2}
-  _moveOrAttack: {fileID: 2100000, guid: 6825b643ead248f4bb1a1ed38907d869, type: 2}
-  _kingPlayer1: {fileID: 2100000, guid: 7d0ed9dd42a440c1b9f7a6617b886cac, type: 2}
-  _kingPlayer2: {fileID: 2100000, guid: 100654d385324d1aafab2e2ef4fb9d10, type: 2}
+  _selected: {fileID: 2100000, guid: cd15741db68f44c1b53a746f44d6ba9b, type: 2}
+  _moveOrAttack: {fileID: 2100000, guid: cc9202053e9149a198f841507b7ec728, type: 2}
+  _kingPlayer1: {fileID: 2100000, guid: 06f6ee07be2b420aa1f3f146fe0ba15e, type: 2}
+  _kingPlayer2: {fileID: 2100000, guid: 827767613aa64306ae9b21b45edb56a3, type: 2}
