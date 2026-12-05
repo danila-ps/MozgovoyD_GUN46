@@ -13,6 +13,8 @@ namespace Netologia.Tactics
 
         private IGameplayCommand _currentCommand;
         private bool _busy;
+        private bool _continuation;
+        private MoveOption _executedOption;
 
         private void Start()
         {
@@ -84,6 +86,7 @@ namespace Netologia.Tactics
                 return;
 
             _busy = true;
+            _executedOption = option;
             _battlefield.ClearSelection();
             _battlefield.ClearTargets();
             _playerController.Move(unit, option, OnMoveComplete);
@@ -92,13 +95,33 @@ namespace Netologia.Tactics
         private void OnMoveComplete(Unit unit)
         {
             TryPromote(unit);
-
             _busy = false;
+
+            // Рекурсивные ходы: сделав взятие, шашка обязана продолжить серию,
+            // если с новой клетки доступно ещё одно взятие. Превращение в дамку
+            // серию завершает.
+            if (_executedOption != null && _executedOption.HasCapture && !unit.IsKing && unit.Cell != null)
+            {
+                var continuations = _battlefield.GetMoveOptions(unit).FindAll(o => o.HasCapture);
+                if (continuations.Count > 0)
+                {
+                    _continuation = true;
+                    _battlefield.ClearSelection();
+                    _battlefield.ClearTargets();
+                    unit.Cell.SetSelect(true);
+                    _battlefield.ShowTargets(continuations);
+                    SwitchCommand(new MoveUnitCommand(_battlefield, this, unit, continuations));
+                    return;
+                }
+            }
+
             SwitchTurn();
         }
 
         private void SwitchTurn()
         {
+            _continuation = false;
+            _executedOption = null;
             _data.CurrentTeam = _data.CurrentTeam == Team.Player1 ? Team.Player2 : Team.Player1;
             _hud.SetTurn(_data.CurrentTeam);
             ResetSelection();
@@ -130,6 +153,11 @@ namespace Netologia.Tactics
                 moveCommand.ClearPending();
                 return;
             }
+
+            // В середине серии взятий сброс выбранной шашки запрещён —
+            // игрок обязан завершить рекурсивный ход
+            if (_continuation)
+                return;
 
             // Сброс выбранной фишки (список обязательных взятий сохраняется,
             // т.к. SelectUnitCommand пересчитывает его заново)

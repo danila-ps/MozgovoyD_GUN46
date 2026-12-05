@@ -26,12 +26,12 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     ""maps"": [
         {
             ""name"": ""Game"",
-            ""id"": ""848e33df-7b3d-4c74-b502-984244fc4cea"",
+            ""id"": ""283fcd34-cdc6-490a-b2e4-f655ab8a7e44"",
             ""actions"": [
                 {
                     ""name"": ""Select"",
                     ""type"": ""Button"",
-                    ""id"": ""c0e32f3e-6fd6-4854-aafe-4ca4d03721bf"",
+                    ""id"": ""332fae68-1701-4b6b-b2c8-ae967aab0327"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -40,7 +40,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
-                    ""id"": ""86cd2bba-f22c-4b16-aa64-4b72260f5348"",
+                    ""id"": ""be29fda5-0c2b-4c0c-995e-c72cf61368ad"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -49,7 +49,16 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 {
                     ""name"": ""Confirm"",
                     ""type"": ""Button"",
-                    ""id"": ""ecc5f567-1ec2-46eb-a509-56c824a8a881"",
+                    ""id"": ""28e9cc16-978d-4266-a851-32015c90e42f"",
+                    ""expectedControlType"": ""Button"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""Restart"",
+                    ""type"": ""Button"",
+                    ""id"": ""8925db7c-aaef-4728-9d82-5a18b6e32f16"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -59,7 +68,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""fd383b1a-41c2-4f7f-aa83-af379e6d4b9c"",
+                    ""id"": ""38653660-c76e-4954-9fff-68cdbc438209"",
                     ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -70,7 +79,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""41344438-f51e-4cec-b3c5-1877c04c759b"",
+                    ""id"": ""42ba54cd-dea9-400f-b1b2-d16b264f8ef5"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -81,12 +90,23 @@ public partial class @Controls: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""34f5732d-d7de-4123-adf0-abccfb781b9e"",
+                    ""id"": ""89eeff22-3a4f-4001-b6ac-ef4a30a77540"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""Confirm"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""2356a97e-7671-4f9d-927d-7d1baf80dea8"",
+                    ""path"": ""<Keyboard>/tab"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""Restart"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -100,6 +120,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         m_Game_Select = m_Game.FindAction("Select", throwIfNotFound: true);
         m_Game_Cancel = m_Game.FindAction("Cancel", throwIfNotFound: true);
         m_Game_Confirm = m_Game.FindAction("Confirm", throwIfNotFound: true);
+        m_Game_Restart = m_Game.FindAction("Restart", throwIfNotFound: true);
     }
 
     public void Dispose()
@@ -164,6 +185,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
     private readonly InputAction m_Game_Select;
     private readonly InputAction m_Game_Cancel;
     private readonly InputAction m_Game_Confirm;
+    private readonly InputAction m_Game_Restart;
     public struct GameActions
     {
         private @Controls m_Wrapper;
@@ -171,6 +193,7 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         public InputAction @Select => m_Wrapper.m_Game_Select;
         public InputAction @Cancel => m_Wrapper.m_Game_Cancel;
         public InputAction @Confirm => m_Wrapper.m_Game_Confirm;
+        public InputAction @Restart => m_Wrapper.m_Game_Restart;
         public InputActionMap Get() { return m_Wrapper.m_Game; }
         public void Enable() { Get().Enable(); }
         public void Disable() { Get().Disable(); }
@@ -189,6 +212,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Confirm.started += instance.OnConfirm;
             @Confirm.performed += instance.OnConfirm;
             @Confirm.canceled += instance.OnConfirm;
+            @Restart.started += instance.OnRestart;
+            @Restart.performed += instance.OnRestart;
+            @Restart.canceled += instance.OnRestart;
         }
 
         private void UnregisterCallbacks(IGameActions instance)
@@ -202,6 +228,9 @@ public partial class @Controls: IInputActionCollection2, IDisposable
             @Confirm.started -= instance.OnConfirm;
             @Confirm.performed -= instance.OnConfirm;
             @Confirm.canceled -= instance.OnConfirm;
+            @Restart.started -= instance.OnRestart;
+            @Restart.performed -= instance.OnRestart;
+            @Restart.canceled -= instance.OnRestart;
         }
 
         public void RemoveCallbacks(IGameActions instance)
@@ -224,5 +253,6 @@ public partial class @Controls: IInputActionCollection2, IDisposable
         void OnSelect(InputAction.CallbackContext context);
         void OnCancel(InputAction.CallbackContext context);
         void OnConfirm(InputAction.CallbackContext context);
+        void OnRestart(InputAction.CallbackContext context);
     }
 }
