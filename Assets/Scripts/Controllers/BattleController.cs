@@ -1,0 +1,138 @@
+using UnityEngine;
+using Zenject;
+
+namespace Netologia.Tactics
+{
+    public class BattleController : MonoBehaviour
+    {
+        [Inject] private Battlefield _battlefield;
+        [Inject] private PlayerController _playerController;
+        [Inject] private IHUDHandler _hud;
+        [Inject] private Controls _controls;
+
+        private Team _currentTeam = Team.Player1;
+        private IGameplayCommand _currentCommand;
+        private bool _busy;
+
+        private void Start()
+        {
+            foreach (var cell in _battlefield.Cells)
+                cell.PointerClickEvent += HandleCellClicked;
+
+            foreach (var unit in _battlefield.Units)
+                unit.PointerClickEvent += HandleUnitClicked;
+
+            _controls.Game.Enable();
+            _hud.SetTurn(_currentTeam);
+            ResetSelection();
+        }
+
+        private void OnDestroy()
+        {
+            foreach (var cell in _battlefield.Cells)
+                cell.PointerClickEvent -= HandleCellClicked;
+
+            foreach (var unit in _battlefield.Units)
+                unit.PointerClickEvent -= HandleUnitClicked;
+
+            _controls.Game.Disable();
+        }
+
+        private void Update()
+        {
+            if (_busy)
+                return;
+
+            if (_controls.Game.Cancel.WasPressedThisFrame())
+                HandleCancel();
+
+            if (_controls.Game.Confirm.WasPressedThisFrame())
+                HandleConfirm();
+        }
+
+        private void HandleCellClicked(Cell cell)
+        {
+            if (_busy || cell == null)
+                return;
+
+            _currentCommand.Interact(cell);
+        }
+
+        private void HandleUnitClicked(Unit unit)
+        {
+            if (unit != null)
+                HandleCellClicked(unit.Cell);
+        }
+
+        public void SwitchCommand(IGameplayCommand command)
+        {
+            _currentCommand = command;
+        }
+
+        public void ExecuteMove(Unit unit, MoveOption option)
+        {
+            if (_busy)
+                return;
+
+            _busy = true;
+            _battlefield.ClearSelection();
+            _battlefield.ClearTargets();
+            _playerController.Move(unit, option, OnMoveComplete);
+        }
+
+        private void OnMoveComplete(Unit unit)
+        {
+            TryPromote(unit);
+
+            _busy = false;
+            _currentTeam = _currentTeam == Team.Player1 ? Team.Player2 : Team.Player1;
+            _hud.SetTurn(_currentTeam);
+            ResetSelection();
+        }
+
+        private void TryPromote(Unit unit)
+        {
+            if (unit == null || unit.IsKing || unit.Cell == null)
+                return;
+
+            var y = unit.Cell.BoardPosition.y;
+            var isLastRow = (unit.Team == Team.Player1 && y == Battlefield.Height - 1) ||
+                            (unit.Team == Team.Player2 && y == 0);
+
+            if (!isLastRow)
+                return;
+
+            unit.Type = UnitType.King;
+            var palette = _battlefield.Palette;
+            if (palette != null)
+                unit.SetKingMaterial(unit.Team == Team.Player1 ? palette.KingPlayer1 : palette.KingPlayer2);
+        }
+
+        private void HandleCancel()
+        {
+            if (_currentCommand is MoveUnitCommand moveCommand && moveCommand.HasPendingTarget)
+            {
+                // Отмена только выбранной клетки назначения
+                moveCommand.ClearPending();
+                return;
+            }
+
+            // Сброс выбранной фишки (список обязательных взятий сохраняется,
+            // т.к. SelectUnitCommand пересчитывает его заново)
+            ResetSelection();
+        }
+
+        private void HandleConfirm()
+        {
+            if (_currentCommand is MoveUnitCommand moveCommand)
+                moveCommand.TryConfirm();
+        }
+
+        private void ResetSelection()
+        {
+            _battlefield.ClearSelection();
+            _battlefield.ClearTargets();
+            _currentCommand = new SelectUnitCommand(_battlefield, this, _currentTeam);
+        }
+    }
+}
