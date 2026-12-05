@@ -3,12 +3,12 @@
     "maps": [
         {
             "name": "Game",
-            "id": "7f3eb440-ed86-4cd3-8449-76b1a49bb5fa",
+            "id": "848e33df-7b3d-4c74-b502-984244fc4cea",
             "actions": [
                 {
                     "name": "Select",
                     "type": "Button",
-                    "id": "1cafed13-f919-4169-94d5-e1534c16f643",
+                    "id": "c0e32f3e-6fd6-4854-aafe-4ca4d03721bf",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -17,7 +17,7 @@
                 {
                     "name": "Cancel",
                     "type": "Button",
-                    "id": "8dfdaabe-f3aa-4731-ae58-786c3ec79444",
+                    "id": "86cd2bba-f22c-4b16-aa64-4b72260f5348",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -26,7 +26,7 @@
                 {
                     "name": "Confirm",
                     "type": "Button",
-                    "id": "8f60fc1b-4bdc-40d1-af5b-a852e5d7ca85",
+                    "id": "ecc5f567-1ec2-46eb-a509-56c824a8a881",
                     "expectedControlType": "Button",
                     "processors": "",
                     "interactions": "",
@@ -36,7 +36,7 @@
             "bindings": [
                 {
                     "name": "",
-                    "id": "17d111a5-2ef2-46b2-b59c-27fd9f64adb2",
+                    "id": "fd383b1a-41c2-4f7f-aa83-af379e6d4b9c",
                     "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
@@ -47,7 +47,7 @@
                 },
                 {
                     "name": "",
-                    "id": "ff3a5ce7-77c8-4569-990b-4ab2d7270bd4",
+                    "id": "41344438-f51e-4cec-b3c5-1877c04c759b",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
@@ -58,7 +58,7 @@
                 },
                 {
                     "name": "",
-                    "id": "22867b7f-8c50-469d-920b-0a516d228fd0",
+                    "id": "34f5732d-d7de-4123-adf0-abccfb781b9e",
                     "path": "<Keyboard>/space",
                     "interactions": "",
                     "processors": "",

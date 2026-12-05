@@ -27,31 +27,22 @@ namespace Netologia.Tactics.Editor.Cheats
     ""name"": ""EditorControls"",
     ""maps"": [
         {
-            ""name"": ""Game"",
-            ""id"": ""7f3eb440-ed86-4cd3-8449-76b1a49bb5fa"",
+            ""name"": ""Cheats"",
+            ""id"": ""e3466d08-7cd6-4224-8c55-257c6fbfb856"",
             ""actions"": [
                 {
-                    ""name"": ""Select"",
+                    ""name"": ""NextTurn"",
                     ""type"": ""Button"",
-                    ""id"": ""1cafed13-f919-4169-94d5-e1534c16f643"",
+                    ""id"": ""c6786a29-455a-4a3a-af4a-59b7a696bd07"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
                 },
                 {
-                    ""name"": ""Cancel"",
+                    ""name"": ""Kill"",
                     ""type"": ""Button"",
-                    ""id"": ""8dfdaabe-f3aa-4731-ae58-786c3ec79444"",
-                    ""expectedControlType"": ""Button"",
-                    ""processors"": """",
-                    ""interactions"": """",
-                    ""initialStateCheck"": false
-                },
-                {
-                    ""name"": ""Confirm"",
-                    ""type"": ""Button"",
-                    ""id"": ""8f60fc1b-4bdc-40d1-af5b-a852e5d7ca85"",
+                    ""id"": ""a5dd92e2-43a3-4232-9770-dfe1a6c857fc"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -61,34 +52,23 @@ namespace Netologia.Tactics.Editor.Cheats
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""17d111a5-2ef2-46b2-b59c-27fd9f64adb2"",
-                    ""path"": ""<Mouse>/leftButton"",
+                    ""id"": ""24fd2d06-cd1e-45ff-9bd3-7ba9ce4a2e2a"",
+                    ""path"": ""<Keyboard>/1"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Select"",
+                    ""action"": ""NextTurn"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
                 {
                     ""name"": """",
-                    ""id"": ""ff3a5ce7-77c8-4569-990b-4ab2d7270bd4"",
-                    ""path"": ""<Keyboard>/escape"",
+                    ""id"": ""dc465f98-b751-4afb-8d9e-09f069aee756"",
+                    ""path"": ""<Keyboard>/2"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""Cancel"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
-                    ""id"": ""22867b7f-8c50-469d-920b-0a516d228fd0"",
-                    ""path"": ""<Keyboard>/space"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Confirm"",
+                    ""action"": ""Kill"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -96,7 +76,8 @@ namespace Netologia.Tactics.Editor.Cheats
         }
     ],
     ""controlSchemes"": []
-}");
+}
+");
             // Cheats
             m_Cheats = asset.FindActionMap("Cheats", throwIfNotFound: true);
             m_Cheats_NextTurn = m_Cheats.FindAction("NextTurn", throwIfNotFound: true);
