@@ -28,12 +28,12 @@ namespace Netologia.Tactics.Editor.Cheats
     ""maps"": [
         {
             ""name"": ""Game"",
-            ""id"": ""e79ba878-5c74-442f-929b-4aada95669c8"",
+            ""id"": ""7f3eb440-ed86-4cd3-8449-76b1a49bb5fa"",
             ""actions"": [
                 {
                     ""name"": ""Select"",
                     ""type"": ""Button"",
-                    ""id"": ""e858a34a-4cfd-4516-b61b-6ca465e36701"",
+                    ""id"": ""1cafed13-f919-4169-94d5-e1534c16f643"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -42,7 +42,7 @@ namespace Netologia.Tactics.Editor.Cheats
                 {
                     ""name"": ""Cancel"",
                     ""type"": ""Button"",
-                    ""id"": ""9ee15b47-2c11-46bd-8771-1c83f2c12d1a"",
+                    ""id"": ""8dfdaabe-f3aa-4731-ae58-786c3ec79444"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -51,7 +51,7 @@ namespace Netologia.Tactics.Editor.Cheats
                 {
                     ""name"": ""Confirm"",
                     ""type"": ""Button"",
-                    ""id"": ""909be6d7-7a76-40b3-8810-d0e60be35f2f"",
+                    ""id"": ""8f60fc1b-4bdc-40d1-af5b-a852e5d7ca85"",
                     ""expectedControlType"": ""Button"",
                     ""processors"": """",
                     ""interactions"": """",
@@ -61,7 +61,7 @@ namespace Netologia.Tactics.Editor.Cheats
             ""bindings"": [
                 {
                     ""name"": """",
-                    ""id"": ""8ac419ee-550e-4d12-8670-5d42fbcf287d"",
+                    ""id"": ""17d111a5-2ef2-46b2-b59c-27fd9f64adb2"",
                     ""path"": ""<Mouse>/leftButton"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -72,7 +72,7 @@ namespace Netologia.Tactics.Editor.Cheats
                 },
                 {
                     ""name"": """",
-                    ""id"": ""db5399da-fd43-4b11-ab28-0e9c1ba4d0aa"",
+                    ""id"": ""ff3a5ce7-77c8-4569-990b-4ab2d7270bd4"",
                     ""path"": ""<Keyboard>/escape"",
                     ""interactions"": """",
                     ""processors"": """",
@@ -83,7 +83,7 @@ namespace Netologia.Tactics.Editor.Cheats
                 },
                 {
                     ""name"": """",
-                    ""id"": ""eb92def9-5cdc-4e04-b9bf-d4079e341d9e"",
+                    ""id"": ""22867b7f-8c50-469d-920b-0a516d228fd0"",
                     ""path"": ""<Keyboard>/space"",
                     ""interactions"": """",
                     ""processors"": """",

@@ -115,7 +115,7 @@ namespace Netologia.Tactics.Editor
             if (controller == null)
             {
                 Debug.LogError($"Can't find <b>{nameof(BattleController)}</b>");
-                data = default;
+                data = null;
                 return false;
             }
 
