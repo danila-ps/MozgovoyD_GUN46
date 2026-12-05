@@ -4458,6 +4458,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1000000002, guid: 9ee46dff67864c77b20ef503a7509f74, type: 3}
   m_PrefabInstance: {fileID: 910010023}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &950000001
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 100406, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
+      propertyPath: m_Name
+      value: IngameDebugConsole
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4472,3 +4489,4 @@ SceneRoots:
   - {fileID: 900000082}
   - {fileID: 940000002}
   - {fileID: 940000012}
+  - {fileID: 950000001}
