@@ -63,7 +63,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: ef9a04ca94864434b754ed19e5734e66, type: 2}
+  - {fileID: 2100000, guid: 18e6ae43a8e84e118cd1979f81cc359c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -115,7 +115,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1000000001}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4caab65d89f445dba1f67aacba53eb06, type: 3}
+  m_Script: {fileID: 11500000, guid: d5fec2aecc6042bcb2db8831a32bfa51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   _speed: 4
