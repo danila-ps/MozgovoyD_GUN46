@@ -77,7 +77,7 @@ namespace Tactics
             if (_isSelected)
 
             {
-                _meshRenderer.sharedMaterial = _palette.SelectedMaterial
+                _meshRenderer.sharedMaterial = _palette.SelectedMaterial;
 
 
             }

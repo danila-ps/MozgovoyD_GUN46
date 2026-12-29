@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6634f6493607c384aa219c517692d8f5, type: 3}
   m_Name: CellPalette
   m_EditorClassIdentifier: 
-  _hoverMaterial: {fileID: 0}
-  _selectedMaterial: {fileID: 0}
-  _targetMaterial: {fileID: 0}
+  _hoverMaterial: {fileID: 2100000, guid: 7053d34a48f7dea4ab758e2ab331842d, type: 2}
+  _selectedMaterial: {fileID: 2100000, guid: af1066684dae01246ace4b3febbf30e1, type: 2}
+  _targetMaterial: {fileID: 2100000, guid: a1fc75ff97804b74295418cba18c5b27, type: 2}

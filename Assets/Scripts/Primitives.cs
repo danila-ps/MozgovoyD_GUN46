@@ -1,4 +1,4 @@
-namespace Tectics
+namespace Tactics
 {
     public enum Team 
     {
