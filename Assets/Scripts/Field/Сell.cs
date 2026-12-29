@@ -8,12 +8,15 @@ namespace Tactics
     public class Cell : MonoBehaviour,
         IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
         {
-          private const float UnitHeight = 0.2f;
-          public event Action<Cell> Clicked;
+            private const float UnitHeight = 0.2f;
 
-          public int X { get; private set; }
-          public int Y { get; private set; }
-          public Unit Unit { get; set; }
+            [SerializeField] private MeshRenderer _meshRenderer;
+
+            public event Action<Cell> Clicked;
+
+            public int X { get; private set; }
+            public int Y { get; private set; }
+            public Unit Unit { get; set; }
 
           public Vector3 UnitPosition => transform.position + Vector3.up * UnitHeight;
 

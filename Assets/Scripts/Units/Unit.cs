@@ -14,7 +14,7 @@ namespace Tactics
         public UnitType Type {get; private set;}
         public Cell Cell {get; set;}
         
-        public bool Isking => Type == UnitType.King;
+        public bool IsKing => Type == UnitType.King;
 
         public void MakeKing()
         {
